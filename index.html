@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tabeer ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui;
+}
+
+body{
+  background:#000;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes float{
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* INTRO */
+#intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+#intro h1{
+  color:#ff4d6d;
+  font-size:clamp(1.5rem,4vw,2.2rem);
+}
+
+#intro button{
+  margin-top:20px;
+  padding:12px 25px;
+  background:#ff4d6d;
+  border:none;
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* CHAT */
+#app{
+  display:none;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.header{
+  background:#111;
+  padding:12px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.dp{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#ff4d6d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+}
+
+.chat{
+  flex:1;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+}
+
+/* MESSAGES */
+.msg{
+  max-width:85%;
+  padding:10px;
+  border-radius:12px;
+  font-size:15px;
+  line-height:1.5;
+  opacity:0;
+  transform:translateY(10px);
+  transition:0.4s;
+}
+
+.msg.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.right{background:#ff4d6d;align-self:flex-end;}
+.left{background:#222;align-self:flex-start;}
+
+.typing{
+  font-size:12px;
+  color:#aaa;
+}
+
+/* FINAL */
+#final{
+  display:none;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+#final p{
+  max-width:600px;
+  color:#ccc;
+  line-height:2;
+  font-style:italic;
+}
+
+/* CELEBRATION */
+#celebration{
+  display:none;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:radial-gradient(circle,#1a001a,#000);
+}
+
+.cake{
+  font-size:100px;
+  animation:floatCake 2s infinite ease-in-out;
+}
+
+@keyframes floatCake{
+  50%{transform:translateY(-10px);}
+}
+
+.title{
+  font-size:clamp(1.5rem,4vw,2rem);
+  color:#ff4d6d;
+  margin-top:20px;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* BALLOONS */
+.balloon{
+  position:fixed;
+  bottom:-100px;
+  font-size:28px;
+  animation:rise linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<script>
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.className="heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>🎂 Happy Birthday Madam Tabeer ❤️</h1>
+  <button onclick="start()">Start Experience</button>
+</div>
+
+<!-- CHAT -->
+<div id="app">
+  <div class="header">
+    <div class="dp">T</div>
+    <div>Tabeer ❤️</div>
+  </div>
+  <div class="chat" id="chat"></div>
+</div>
+
+<!-- FINAL -->
+<div id="final">
+  <h2 style="color:#ff4d6d;">💔 End</h2>
+  <p>
+    Maybe we won’t talk like before…  
+    but I will always remember you with respect and care ❤️
+  </p>
+</div>
+
+<!-- CELEBRATION -->
+<div id="celebration">
+  <div class="cake">🎂</div>
+  <div class="title">Happy 17th Birthday Tabeer ❤️</div>
+  <p style="color:#ccc;margin-top:10px;">Stay happy always ✨</p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+
+let chat=document.getElementById("chat");
+
+const convo=[
+  {t:"Happy Birthday Tabeer ❤️", side:"right"},
+  {t:"I tried to make this day special for you 🎂", side:"right"},
+  {t:"thanks", side:"left"},
+  {t:"You feel distant lately…", side:"right"},
+  {t:"yeah i'm fine", side:"left"},
+  {t:"We don’t talk like before… I miss that 😔", side:"right"},
+  {t:"hmm", side:"left"},
+  {t:"Sometimes I feel like I did something wrong…", side:"right"},
+  {t:"no", side:"left"},
+  {t:"Your replies are short now 🥀", side:"right"},
+  {t:"busy", side:"left"},
+  {t:"You still matter to me ❤️", side:"right"},
+  {t:"ok", side:"left"},
+  {t:"Even if things end… I’ll still wish you happiness 💔", side:"right"}
+];
+
+let i=0;
+
+function start(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("app").style.display="flex";
+
+  let music=document.getElementById("music");
+  music.play().catch(()=>{});
+
+  show();
+}
+
+function show(){
+
+  if(i>=convo.length){
+    setTimeout(()=>{
+      document.getElementById("app").style.display="none";
+      document.getElementById("final").style.display="flex";
+
+      setTimeout(showCelebration,2500);
+    },1000);
+    return;
+  }
+
+  let typing=document.createElement("div");
+  typing.className="typing";
+  typing.innerText="typing...";
+  chat.appendChild(typing);
+
+  setTimeout(()=>{
+    typing.remove();
+
+    let m=document.createElement("div");
+    m.className="msg "+convo[i].side;
+    m.innerHTML=convo[i].t;
+
+    chat.appendChild(m);
+    chat.scrollTop=chat.scrollHeight;
+
+    setTimeout(()=>m.classList.add("show"),100);
+
+    i++;
+    setTimeout(show,1000);
+
+  },700);
+}
+
+function showCelebration(){
+
+  document.getElementById("final").style.display="none";
+  document.getElementById("celebration").style.display="flex";
+
+  // confetti (optimized)
+  for(let i=0;i<60;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+  }
+
+  // balloons (optimized)
+  for(let i=0;i<12;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML="🎈";
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(4+Math.random()*2)+"s";
+    document.body.appendChild(b);
+  }
+}
+
+</script>
+
+</body>
+</html>
